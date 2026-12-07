@@ -1,30 +1,30 @@
 # BonCheck Prototype
 
-Almanya’daki seçili mağazaların kampanyalarını ve broşürlerini tarayıcıda gösteren bir prototip. `dist` klasörü arayüzü, `scripts/refresh.py` veri toplama komutunu içerir.
+BonCheck is a browser-based prototype for finding weekly offers and leaflets from selected retailers in Germany. The web interface lives in `dist`, and `scripts/refresh.py` collects offer data from the retailers' websites.
 
-[BonCheck’i tarayıcıda aç](https://kutaycerrah24.github.io/boncheck-web/)
+[Open BonCheck in your browser](https://kutaycerrah24.github.io/boncheck-web/)
 
-## Yerelde çalıştırma
+## Run locally
 
 ```sh
 python -m http.server 3000 --directory dist
 ```
 
-Tarayıcıda `http://localhost:3000` adresini aç. İlk açılış `dist/data/offers.json` içindeki son veriyi kullanır. Almanca ve İngilizce, açık ve koyu tema, mağaza renkleri, arama, favoriler, posta kodu ve tarih filtreleri tarayıcıda çalışır.
+Open `http://localhost:3000` in your browser. The app loads the latest saved data from `dist/data/offers.json`. It supports German and English, light and dark modes, retailer themes, search, favourites, and postal code and date filters.
 
-## Veriyi güncelleme
+## Refresh offer data
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/refresh.py
 ```
 
-Komut, REWE ve EDEKA’nın seçili Würzburg şubelerinin yanı sıra Aldi Nord, Aldi Süd, Penny, Kaufland ve Rossmann’ın teklif sayfalarını okur. Kaynak başına son başarılı veriyi saklar. REWE sayfasındaki doğrudan okunabilen ürünler içe aktarılır. Şube, kampanya tarihleri ve uygulama şartları kartlarda kaynakta bulunduğu ölçüde görünür. Bitiş tarihi belirtilmeyen Aldi Nord kampanyaları için tarih bilgisi market sayfasından kontrol edilir. Diğer mağazaların resmî kampanya bağlantıları arayüzde bulunur.
+The script reads offer pages for selected REWE and EDEKA branches in Würzburg and for Aldi Nord, Aldi Süd, Penny, Kaufland, and Rossmann. For REWE, it imports offers that are directly available on the public page. Offer cards show branch details, validity dates, and app or account requirements when the source provides them. For Aldi Nord offers with an unspecified end date, check the retailer's page. The app links to the official offer pages for other retailers.
 
-## Günlük GitHub Actions güncellemesi
+## Daily GitHub Actions refresh
 
-`.github/workflows/pages.yml` her gün 05.17 UTC’de kampanyaları kontrol etmek üzere zamanlanır. Güncellenen veriyi `main` dalına kaydeder ve `dist` klasörünü GitHub Pages’e yükler. Bir kaynak erişilemezse son başarılı verisi korunur. İstenirse **Actions → Refresh BonCheck and publish Pages → Run workflow** üzerinden ek bir güncelleme başlatılabilir.
+[The workflow](.github/workflows/pages.yml) is scheduled to check for offers every day at 05:17 UTC. It saves the refreshed data to `main` and deploys `dist` to GitHub Pages. If a source is unavailable, the workflow keeps its last successful results. To run an extra update, open **Actions → Refresh BonCheck and publish Pages → Run workflow**.
 
-## Görseller
+## Image credits
 
-Ana sayfa fotoğrafı [Pexels](https://www.pexels.com/photo/eco-friendly-packaging-with-fresh-vegetables-31031843/) kaynağından. Ürün fotoğrafları ilgili kampanya kaynağından gelir. Mağaza logolarının kaynakları `dist/assets/logos/SOURCES.md` dosyasında.
+The homepage photo comes from [Pexels](https://www.pexels.com/photo/eco-friendly-packaging-with-fresh-vegetables-31031843/). Product photos come from their respective offer pages. Retailer logo sources are listed in [the logo credits](dist/assets/logos/SOURCES.md).
