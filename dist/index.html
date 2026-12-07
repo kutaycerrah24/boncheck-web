@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BonCheck ist ein Prototyp für Angebote und Prospekte ausgewählter Händler in Deutschland.">
+  <meta name="color-scheme" content="light dark">
+  <title>BonCheck · Angebote entdecken</title>
+  <link rel="stylesheet" href="styles.css?v=prototype-1">
+  <script type="module" src="app.js?v=prototype-1"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand-group">
+        <a class="brand" href="./">Bon<span>Check</span></a>
+        <span class="edition" data-text="prototype">Prototyp</span>
+      </div>
+      <div class="utilities">
+        <a class="header-link" id="leaflets-link" href="#prospekte" data-text="leaflets">Prospekte</a>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="de" aria-label="Deutsch" aria-pressed="true">DE</button>
+          <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button class="button theme-button" type="button" id="theme">Dunkel</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-content">
+        <h1 id="page-title" data-text="headline">Angebote entdecken</h1>
+        <form class="search" role="search" id="search-form">
+          <input id="search" type="search" aria-label="Angebote suchen" placeholder="Produkt suchen …">
+          <button type="submit" class="primary" data-text="search">Suchen</button>
+        </form>
+      </div>
+      <img class="intro-photo" src="assets/groceries.jpg" alt="" decoding="async" fetchpriority="high">
+    </section>
+
+    <section class="store-section" aria-labelledby="stores-title">
+      <div class="section-heading">
+        <h2 id="stores-title" data-text="stores">Händler</h2>
+        <button id="location" class="button" type="button">PLZ eingeben</button>
+      </div>
+      <div class="filters" id="groups" role="group" aria-label="Händler filtern"></div>
+      <div class="store-grid" id="store-grid"></div>
+    </section>
+
+    <section class="offers-section" id="angebote" aria-labelledby="offers-title">
+      <div class="section-heading results-heading">
+        <div class="results-title"><span id="results-logo" hidden></span><h2 id="offers-title">Aktuelle Angebote</h2></div>
+        <div class="result-actions" id="store-actions" hidden>
+          <a class="primary" id="official" target="_blank" rel="noopener noreferrer" data-text="external">Beim Händler ansehen</a>
+          <button class="button" type="button" id="favorite" aria-pressed="false">Merken</button>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Zeitraum" id="periods"></div>
+      <p class="data-status" id="data-status" role="status" aria-live="polite"></p>
+      <div class="offer-grid" id="offer-grid"></div>
+      <button class="button more" type="button" id="more" hidden data-text="more">Mehr anzeigen</button>
+    </section>
+
+    <details class="leaflet-section" id="prospekte">
+      <summary data-text="leaflets">Prospekte</summary>
+      <div class="leaflet-grid" id="leaflet-grid"></div>
+    </details>
+
+    <footer>
+      <span data-text="independent">Es gelten die Preise und Bedingungen des jeweiligen Händlers.</span>
+      <a target="_blank" rel="noopener noreferrer" href="https://www.pexels.com/photo/eco-friendly-packaging-with-fresh-vegetables-31031843/" data-text="photo">Foto</a>
+    </footer>
+  </main>
+
+  <dialog id="location-dialog" aria-labelledby="location-title">
+    <form id="postal-form">
+      <div class="section-heading">
+        <h2 id="location-title" data-text="location">Postleitzahl</h2>
+        <button class="button" type="button" id="close-location" data-text="close">Schließen</button>
+      </div>
+      <label for="postal" data-text="postal">Deutsche Postleitzahl</label>
+      <input id="postal" name="postal" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="97074">
+      <div class="dialog-actions">
+        <button class="button" type="button" id="clear-location" data-text="clear">Zurücksetzen</button>
+        <button class="primary" type="submit" data-text="save">Übernehmen</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript>BonCheck benötigt JavaScript. / BonCheck requires JavaScript.</noscript>
+</body>
+</html>
